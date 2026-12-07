@@ -78,6 +78,7 @@ uv run main.py --clear-cache
 
 [Send to Kindle](https://www.amazon.co.jp/sendtokindle/) で送ると、Amazon 側で Kindle 用の形式に変換されて端末に届きます。
 送信できる容量が大きい（200MB）ので Web 版がおすすめです。
+変換が終わると、Send to Kindle の URL が表示されます（多くのターミナルでは Ctrl+クリックで開けます）。
 
 **USB 接続で転送する場合**
 

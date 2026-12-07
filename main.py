@@ -19,6 +19,8 @@ from parser import RubyParser
 from epub_generator import EpubGenerator
 from cache import CacheManager
 
+SEND_TO_KINDLE_URL = "https://www.amazon.co.jp/sendtokindle/"
+
 IMG_PATTERN = re.compile(r'<img[^>]+src="([^"]+)"')
 
 # ncode単体、または作品・各話のURL (https://ncode.syosetu.com/n1234ab/ など)
@@ -265,6 +267,7 @@ def main():
         tqdm.write(f"  生成: {path}")
 
     print("完了")
+    print(f"Send to Kindle で送る: {SEND_TO_KINDLE_URL}")
 
 
 if __name__ == "__main__":
