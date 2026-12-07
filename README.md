@@ -22,6 +22,14 @@ uv sync
 ```
 - [uvのinstall方法はこちら](https://docs.astral.sh/uv/getting-started/installation/) 
 
+### スマホなどで使う（Google Colab）
+
+パソコンがなくても、ブラウザから [Google Colab](https://colab.research.google.com/github/Taku-Taku-Taku/narou.py/blob/main/narou_colab.ipynb) で使えます（Google アカウントが必要）。
+
+1. 上のリンクを開き、「①準備」のセルを実行
+2. 「②変換」のセルに ncode などを入力して実行
+3. EPUB がダウンロードされる（または Google ドライブの `narou` フォルダに保存される）ので、Send to Kindle で送る
+
 ## 使い方
 
 コマンドはすべて、展開したフォルダの中で実行してください。

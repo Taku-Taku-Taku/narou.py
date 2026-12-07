@@ -128,6 +128,18 @@ MAX_RAW_SIZE_BYTES = 180 * 1024 * 1024  # 180MB
 
 IMAGE_QUALITY = 85
 
+# ファイル名中のタイトル部分の上限 (UTF-8)。ncode・話数・拡張子の分を残して255バイトに収める
+MAX_TITLE_BYTES = 200
+
+
+def _truncate_bytes(text: str, max_bytes: int) -> str:
+    """UTF-8で max_bytes 以内に収まるよう、文字の途中で切らずに切り詰める"""
+    encoded = text.encode("utf-8")
+    if len(encoded) <= max_bytes:
+        return text
+    return encoded[:max_bytes].decode("utf-8", errors="ignore").rstrip()
+
+
 # 拡張子 → EPUBのコアメディアタイプ
 MEDIA_TYPES = {"jpg": "image/jpeg"}
 
@@ -383,6 +395,8 @@ class EpubGenerator:
         last_ep = eps[-1]["number"]
         # ファイル名に使えない文字を除去
         safe_title = re.sub(r'[\\/:*?"<>|]', "", title)
+        # 長いタイトルはファイル名の上限(255バイト)を超えるので切り詰める
+        safe_title = _truncate_bytes(safe_title, MAX_TITLE_BYTES)
         filename = f"{safe_title}({ncode})_{first_ep}-{last_ep}.epub"
         filepath = os.path.join(self.output_dir, filename)
         epub.write_epub(filepath, book)
