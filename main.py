@@ -207,6 +207,7 @@ def main():
         for ep in episodes
         if args.refresh or not scraper.is_episode_cached(ncode, ep["number"])
     }
+    print(f"  キャッシュ済み: {len(episodes) - len(to_fetch)}話 / 取得: {len(to_fetch)}話")
     start_requests = scraper.request_count
     start_download_time = scraper.download_time
     fetched_eps = 0  # 取得した話の数
